@@ -93,21 +93,22 @@ jobs:
             done
           done
 
-          # Envoyer les fichiers, dossier par dossier
+          # Envoyer les fichiers un par un (3 tentatives chacun)
           total=0
-          for d in "${DIRS[@]}"; do
-            target="$BASE"; [ "$d" != "." ] && target="${BASE}/${d}"
-            args=(-F "dir=${target}" -F "overwrite=1")
-            i=0
-            for f in "${FILES[@]}"; do
-              if [ "$(dirname "$f")" = "$d" ]; then i=$((i+1)); args+=(-F "file-${i}=@${f}"); fi
+          for f in "${FILES[@]}"; do
+            d=$(dirname "$f"); target="$BASE"; [ "$d" != "." ] && target="${BASE}/${d}"
+            ok=0
+            for essai in 1 2 3; do
+              r=$(api --max-time 120 -F "dir=${target}" -F "overwrite=1" -F "file-1=@${f}" \
+                    "https://${HOST}/execute/Fileman/upload_files" 2>/dev/null || true)
+              if [ "$(echo "$r" | jq -r '.status // 0' 2>/dev/null)" = "1" ] && \
+                 [ "$(echo "$r" | jq -r '.data.failed // 1' 2>/dev/null)" = "0" ]; then ok=1; break; fi
+              echo "  nouvel essai pour ${f} (${essai})"; sleep 5
             done
-            r=$(api "${args[@]}" "https://${HOST}/execute/Fileman/upload_files")
-            ok=$(echo "$r" | jq -r '.data.succeeded // 0'); ko=$(echo "$r" | jq -r '.data.failed // 0')
-            echo "  ${target} : ${ok} fichier(s) envoyé(s), ${ko} échec(s)"
-            if [ "$(echo "$r" | jq -r '.status')" != "1" ] || [ "$ko" != "0" ]; then
-              echo "::error::Échec de l'envoi dans ${target}"; echo "$r" | jq -c '.errors, .data.uploads' | head -c 600; exit 1
+            if [ "$ok" != "1" ]; then
+              echo "::error::Échec de l'envoi de ${f}"; echo "$r" | head -c 400; exit 1
             fi
-            total=$((total+ok))
+            echo "  ✓ ${f}"
+            total=$((total+1))
           done
           echo "Mise en ligne terminée : ${total} fichiers envoyés sur https://miraagro.bf"
