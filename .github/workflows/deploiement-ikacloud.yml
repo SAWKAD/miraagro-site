@@ -1,14 +1,17 @@
 # Met en ligne le site sur l'hébergement Ikacloud (miraagro.bf)
 # à chaque modification de la branche main.
 #
-# Secrets à enregistrer dans GitHub (Settings > Secrets and variables > Actions) :
-#   FTP_SERVER    serveur FTP donné par Ikacloud (ex. iya.ikacloud.bf)
-#   FTP_USERNAME  identifiant FTP (ex. github@miraagro.bf)
-#   FTP_PASSWORD  mot de passe FTP
-#   FTP_DIR       (facultatif) dossier distant ; par défaut ./
-#                 mettre public_html/ si le compte FTP ouvre sur le dossier principal
+# Le serveur n'accepte depuis l'étranger que le port web 443 : FTP et SSH sont
+# bloqués. Les fichiers sont donc déposés par l'API de cPanel, via
+# https://cpanel.miraagro.bf (port 443).
 #
-# Tant que les secrets ne sont pas enregistrés, l'envoi est simplement ignoré.
+# Secrets (Settings > Secrets and variables > Actions) :
+#   FTP_USERNAME   identifiant cPanel (miraagro)
+#   FTP_PASSWORD   mot de passe cPanel
+#   CPANEL_TOKEN   (facultatif, recommandé) jeton d'API cPanel ; s'il existe,
+#                  il est utilisé à la place du mot de passe
+#   CPANEL_HOST    (facultatif) par défaut cpanel.miraagro.bf
+#   FTP_DIR        (facultatif) dossier du site ; par défaut public_html/
 name: Mise en ligne sur Ikacloud
 
 on:
@@ -24,35 +27,74 @@ jobs:
   envoi:
     runs-on: ubuntu-latest
     steps:
-      - name: Vérifier que les accès FTP sont enregistrés
-        id: verif
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          if [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ]; then
-            echo "pret=oui" >> "$GITHUB_OUTPUT"
-          else
-            echo "pret=non" >> "$GITHUB_OUTPUT"
-            echo "::notice::Accès FTP pas encore enregistrés : mise en ligne ignorée."
-          fi
-
       - name: Récupérer les fichiers du site
-        if: steps.verif.outputs.pret == 'oui'
         uses: actions/checkout@v4
 
-      - name: Envoyer vers Ikacloud par FTP
-        if: steps.verif.outputs.pret == 'oui'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          server-dir: ${{ secrets.FTP_DIR || './' }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            README.md
+      - name: Déposer les fichiers dans cPanel
+        env:
+          CP_USER: ${{ secrets.FTP_USERNAME }}
+          CP_PASS: ${{ secrets.FTP_PASSWORD }}
+          CP_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          CP_HOST: ${{ secrets.CPANEL_HOST }}
+          CP_DIR: ${{ secrets.FTP_DIR }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CP_USER}" ] || { [ -z "${CP_PASS}" ] && [ -z "${CP_TOKEN}" ]; }; then
+            echo "::notice::Accès cPanel pas encore enregistrés : mise en ligne ignorée."
+            exit 0
+          fi
+          HOST="${CP_HOST:-cpanel.miraagro.bf}"
+          BASE="${CP_DIR:-public_html/}"; BASE="${BASE%/}"
+          if [ -n "${CP_TOKEN}" ]; then
+            AUTH="Authorization: cpanel ${CP_USER}:${CP_TOKEN}"
+          else
+            AUTH="Authorization: Basic $(printf '%s:%s' "$CP_USER" "$CP_PASS" | base64 -w0)"
+          fi
+          api() { curl -sS --fail-with-body -H "$AUTH" "$@"; }
+
+          echo "Vérification de l'accès à ${HOST}…"
+          r=$(api "https://${HOST}/execute/Fileman/list_files?dir=${BASE}" || true)
+          if [ "$(echo "$r" | jq -r '.status // 0' 2>/dev/null)" != "1" ]; then
+            echo "::error::Connexion à cPanel refusée. Vérifiez FTP_USERNAME / FTP_PASSWORD (ou CPANEL_TOKEN)."
+            echo "$r" | head -c 300 | sed 's/[A-Za-z0-9+\/=]\{40,\}/[…]/g'; echo
+            exit 1
+          fi
+
+          # Fichiers du site à envoyer (tout sauf la configuration GitHub et le README)
+          mapfile -t FILES < <(git ls-files | grep -v -E '^(\.github/|README\.md$|CNAME$)')
+          mapfile -t DIRS < <(printf '%s\n' "${FILES[@]}" | xargs -n1 dirname | sort -u)
+
+          # Créer les dossiers manquants (une erreur « existe déjà » est ignorée)
+          for d in "${DIRS[@]}"; do
+            [ "$d" = "." ] && continue
+            parent="$BASE"; IFS='/' read -ra parts <<< "$d"
+            for part in "${parts[@]}"; do
+              api -G "https://${HOST}/json-api/cpanel" \
+                --data-urlencode "cpanel_jsonapi_user=${CP_USER}" \
+                --data-urlencode "cpanel_jsonapi_apiversion=2" \
+                --data-urlencode "cpanel_jsonapi_module=Fileman" \
+                --data-urlencode "cpanel_jsonapi_func=mkdir" \
+                --data-urlencode "path=${parent}" \
+                --data-urlencode "name=${part}" >/dev/null || true
+              parent="${parent}/${part}"
+            done
+          done
+
+          # Envoyer les fichiers, dossier par dossier
+          total=0
+          for d in "${DIRS[@]}"; do
+            target="$BASE"; [ "$d" != "." ] && target="${BASE}/${d}"
+            args=(-F "dir=${target}" -F "overwrite=1")
+            i=0
+            for f in "${FILES[@]}"; do
+              if [ "$(dirname "$f")" = "$d" ]; then i=$((i+1)); args+=(-F "file-${i}=@${f}"); fi
+            done
+            r=$(api "${args[@]}" "https://${HOST}/execute/Fileman/upload_files")
+            ok=$(echo "$r" | jq -r '.data.succeeded // 0'); ko=$(echo "$r" | jq -r '.data.failed // 0')
+            echo "  ${target} : ${ok} fichier(s) envoyé(s), ${ko} échec(s)"
+            if [ "$(echo "$r" | jq -r '.status')" != "1" ] || [ "$ko" != "0" ]; then
+              echo "::error::Échec de l'envoi dans ${target}"; echo "$r" | jq -c '.errors, .data.uploads' | head -c 600; exit 1
+            fi
+            total=$((total+ok))
+          done
+          echo "Mise en ligne terminée : ${total} fichiers envoyés sur https://miraagro.bf"
