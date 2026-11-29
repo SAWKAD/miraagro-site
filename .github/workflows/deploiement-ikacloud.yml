@@ -50,7 +50,20 @@ jobs:
           else
             AUTH="Authorization: Basic $(printf '%s:%s' "$CP_USER" "$CP_PASS" | base64 -w0)"
           fi
-          api() { curl -sS --fail-with-body -H "$AUTH" "$@"; }
+          # cpanel.miraagro.bf présente le certificat Let's Encrypt de miraagro.bf.
+          # On vérifie ce certificat (autorité reconnue + nom miraagro.bf), puis on
+          # épingle sa clé publique : la connexion reste chiffrée et authentifiée.
+          VERIF=$(echo | openssl s_client -connect "${HOST}:443" -servername "${HOST}" \
+                    -verify_hostname miraagro.bf -verify_return_error 2>&1 || true)
+          if ! echo "$VERIF" | grep -q "Verify return code: 0 (ok)"; then
+            echo "::error::Le certificat présenté par ${HOST} n'est pas un certificat valide pour miraagro.bf."
+            echo "$VERIF" | grep -E "subject=|issuer=|Verify return code" | head -5
+            exit 1
+          fi
+          PIN=$(echo "$VERIF" | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der \
+                | openssl dgst -sha256 -binary | base64)
+          echo "Certificat vérifié ($(echo "$VERIF" | grep -m1 '^issuer=' ))"
+          api() { curl -sS --fail-with-body -k --pinnedpubkey "sha256//${PIN}" -H "$AUTH" "$@"; }
 
           echo "Vérification de l'accès à ${HOST}…"
           r=$(api "https://${HOST}/execute/Fileman/list_files?dir=${BASE}" || true)
