@@ -14,6 +14,8 @@
   }
 
   var COCHE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9731A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var APPAREIL = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>';
+  var LIEU = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
   var BOUCLIER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
 
   /* Menu mobile */
@@ -36,15 +38,21 @@
     var ancien = p.ancienPrix ? '<p class="prix__ancien">Prix promo, au lieu de <s>' + echapper(p.ancienPrix) + " FCFA</s></p>" : "";
     var garantie = p.categorie === "Motoculteurs" ? '<p class="garantie">' + BOUCLIER + "Garantie 1 an</p>" : "";
     var msg = "Bonjour MIRA AGRO, je suis intéressé(e) par le " + p.nom + " (" + p.prix + " FCFA).";
+    var photo = p.image
+      ? '<img src="' + p.image + '" alt="' + echapper(p.nom) + '" loading="lazy" style="object-fit:' + (p.cadrage || "contain") + '">'
+      : '<div class="fiche__sans-photo" role="img" aria-label="Photo à venir : ' + echapper(p.nom) + '">' + APPAREIL + "<span>Photo à venir</span></div>";
+    var moteur = p.moteur ? '<p class="fiche__moteur"><strong>Moteur :</strong> ' + echapper(p.moteur) + "</p>" : "";
+    var desc = p.description ? '<p class="fiche__desc">' + echapper(p.description) + "</p>" : "";
+    var capsBloc = caps ? '<div class="capacites"><p class="etiquette">Capacité</p>' + caps + "</div>" : "";
     return (
       '<article class="fiche">' +
         '<div class="fiche__photo">' +
-          '<img src="' + p.image + '" alt="' + echapper(p.nom) + '" loading="lazy" style="object-fit:' + (p.cadrage || "contain") + '">' +
+          photo +
           '<span class="fiche__puissance">' + echapper(p.puissance || "") + "</span>" + promo +
         "</div>" +
         '<div class="fiche__corps">' +
           '<div><h2 class="fiche__nom">' + echapper(p.nom) + '</h2><p class="fiche__sous">' + echapper(p.sousTitre || "") + "</p></div>" +
-          '<div class="capacites"><p class="etiquette">Capacité</p>' + caps + "</div>" +
+          desc + moteur + capsBloc +
           '<div style="flex-grow:1"><p class="etiquette" style="color:var(--vert-texte)">Accessoires inclus</p><ul class="accessoires">' + acc + "</ul></div>" +
           garantie +
           '<div class="prix">' + ancien + '<p class="prix__actuel">' + echapper(p.prix) + " <small>FCFA</small></p></div>" +
@@ -52,6 +60,7 @@
             '<a class="btn btn--whatsapp" href="' + lienWhatsApp(msg) + '" target="_blank" rel="noopener">Commander sur WhatsApp</a>' +
             '<a class="btn btn--contour" href="tel:+' + contact.whatsapp + '">Appeler</a>' +
           "</div>" +
+          '<p class="fiche__magasin">' + LIEU + "Magasin : Ouaga, Karpala, non loin du château d'eau. Ouvert du lundi au dimanche, de 8h à 17h30.</p>" +
         "</div>" +
       "</article>"
     );

@@ -11,6 +11,10 @@
   - aLaUne      : true pour l'afficher dans « Nos motoculteurs en promo » sur l'accueil
   - image       : fichier dans assets/images/
   - cadrage     : "contain" (photo entière) ou "cover" (photo qui remplit le cadre)
+                  image: "" affiche l'emplacement « Photo à venir »
+  - moteur      : type de moteur (ex. "Diesel"), facultatif
+  - description : 2 à 3 phrases de présentation, facultatif
+  - capacites   : [] si inconnues (le bloc « Capacité » est alors masqué)
 */
 window.MIRA_PRODUITS = [
   {
@@ -45,6 +49,7 @@ window.MIRA_PRODUITS = [
     categorie: "Motoculteurs",
     puissance: "9 HP",
     nom: "Motoculteur 9 HP diesel",
+    moteur: "Diesel",
     sousTitre: "Moteur diesel, deux fois plus de surface",
     image: "assets/images/motoculteur-9hp-diesel.jpg",
     cadrage: "contain",
@@ -59,6 +64,7 @@ window.MIRA_PRODUITS = [
     categorie: "Motoculteurs",
     puissance: "9 HP",
     nom: "Motoculteur 9 HP diesel + sarcleur",
+    moteur: "Diesel",
     sousTitre: "Moteur diesel, équipé pour l'entretien des cultures",
     image: "assets/images/motoculteur-9hp-diesel-sarcleur.jpg",
     cadrage: "contain",
@@ -73,6 +79,7 @@ window.MIRA_PRODUITS = [
     categorie: "Motoculteurs",
     puissance: "9 HP",
     nom: "Kit complet motoculteur 9 HP",
+    moteur: "Diesel",
     sousTitre: "Tout le travail du champ, plus le transport",
     image: "assets/images/kit-complet-9hp.jpg",
     cadrage: "cover",
@@ -82,6 +89,54 @@ window.MIRA_PRODUITS = [
     ancienPrix: "1 500 000",
     promo: "-20 %",
     aLaUne: true
+  },
+  {
+    categorie: "Motoculteurs",
+    puissance: "15 HP",
+    nom: "Motoculteur Agbon 15 HP Diesel",
+    sousTitre: "Labour, semis et transport avec une seule machine",
+    description: "Un motoculteur diesel puissant, livré avec sa charrette, sa fraise rotative, sa charrue à disque et son semoir. Il prépare le sol, sème et transporte vos récoltes avec une seule machine. Idéal pour gagner du temps à chaque saison.",
+    moteur: "Diesel",
+    image: "",
+    cadrage: "contain",
+    capacites: [],
+    accessoires: ["Charrette", "Fraise rotative", "Charrue à disque", "Semoir"],
+    prix: "1 950 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
+  },
+  {
+    categorie: "Motoculteurs",
+    puissance: "18 HP",
+    nom: "Motoculteur Bonland 18 HP Diesel",
+    sousTitre: "Le plus puissant de notre gamme",
+    description: "Avec 18 HP en diesel, c'est le motoculteur le plus puissant de notre gamme, pour les travaux du sol les plus durs. Ses deux charrues, à disque et à soc, sa fraise rotative et son semoir s'adaptent à différents types de sols. Un choix solide pour les grandes surfaces et les groupements.",
+    moteur: "Diesel",
+    image: "",
+    cadrage: "contain",
+    capacites: [],
+    accessoires: ["Charrue à disque", "Fraise rotative", "Charrue à soc", "Semoir"],
+    prix: "1 850 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
+  },
+  {
+    categorie: "Motoculteurs",
+    puissance: "14 HP",
+    nom: "Motoculteur Thaïlandais 14 HP Diesel",
+    sousTitre: "Équipé de roues cages pour les sols humides",
+    description: "Un motoculteur diesel robuste, équipé de roues en fer (roues cages) qui avancent bien dans les sols humides et les rizières. Livré avec charrue à soc, râteau, charrette et semoir : il laboure, prépare le sol, sème et transporte. Parfait pour la riziculture et les bas-fonds.",
+    moteur: "Diesel",
+    image: "",
+    cadrage: "contain",
+    capacites: [],
+    accessoires: ["Charrue à soc", "Râteau", "Roues en fer (roues cages)", "Charrette", "Semoir"],
+    prix: "2 200 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
   }
 ];
 

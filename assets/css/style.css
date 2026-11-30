@@ -229,3 +229,12 @@ a:hover { color: var(--vert-fonce); }
 .sav__texte h3 { font-size: 26px; font-weight: 800; color: var(--vert); }
 .sav__texte > p { font-size: 16px; line-height: 1.6; color: var(--texte-doux); }
 @media (max-width: 640px) { .sav { gap: 0; } .sav img { max-height: 240px; } .sav__texte { padding: 22px; } .sav__texte h3 { font-size: 22px; } }
+
+/* Fiches : description, moteur, emplacement photo, magasin */
+.fiche__desc { font-size: 15px; line-height: 1.6; color: var(--texte); }
+.fiche__moteur { font-size: 15px; color: var(--texte-doux); }
+.fiche__moteur strong { color: var(--vert); }
+.fiche__sans-photo { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #6B6455; border: 2px dashed var(--bord-fort); border-radius: 10px; box-sizing: border-box; font-weight: 600; font-size: 15px; }
+.fiche__magasin { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--texte-doux); border-top: 1px dashed var(--bord); padding-top: 12px; }
+.fiche__magasin svg { flex-shrink: 0; margin-top: 2px; color: var(--vert-texte); }
+.accessoires li svg { flex-shrink: 0; }
