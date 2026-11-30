@@ -47,7 +47,6 @@ indique les réglages DNS à saisir chez le bureau d'enregistrement.
 
 ## Reste à compléter
 
-- Zones et conditions de livraison (page Services, FAQ)
 - Facilités de paiement (page Services, FAQ)
 - Pièces détachées (page Services)
 - Numéro du service technique (page Services)
