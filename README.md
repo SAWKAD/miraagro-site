@@ -51,5 +51,5 @@ indique les réglages DNS à saisir chez le bureau d'enregistrement.
 - Facilités de paiement (page Services, FAQ)
 - Pièces détachées (page Services)
 - Numéro du service technique (page Services)
-- Point exact sur la carte (page Contact : la carte montre Karpala en général)
+- Point exact sur la carte : la carte pointe sur la fiche Google « MIRA ELEVAGE » (même adresse) ; remplacer par la fiche MIRA AGRO une fois créée
 - Fiches moulins, décortiqueuses, irrigation
