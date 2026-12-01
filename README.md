@@ -15,6 +15,7 @@ Site statique (HTML, CSS, JavaScript), sans base de données : il peut être hé
 | `assets/js/main.js` | Menu mobile, catalogue, formulaire WhatsApp |
 | `assets/css/style.css` | Couleurs et mise en page |
 | `assets/images/` | Logo et photos |
+| `youtube/` | Kit de la chaîne YouTube (bannière, logo, miniatures, guide) |
 
 ## Modifier un prix ou ajouter un produit
 
