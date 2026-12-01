@@ -22,7 +22,7 @@ ils restent visibles sur téléphone, ordinateur et télévision.
 2. Ouvrir https://www.youtube.com, se connecter, cliquer sur la photo en haut à
    droite → **Créer une chaîne**.
 3. Nom : **MIRA AGRO**.
-4. Identifiant (handle) : **@miraagro** (sinon `@miraagrobf` ou `@mira-agro`).
+4. Identifiant (handle) : **@miraagrobf** → https://www.youtube.com/@miraagrobf
 5. Valider le numéro de téléphone (76 20 52 00) dans
    https://www.youtube.com/verify : cela débloque les vidéos de plus de
    15 minutes, les miniatures personnalisées et les directs.
@@ -134,7 +134,7 @@ le logo en bas à gauche. Couleurs : vert `#0E4A2B`, orange `#F28C28`, blanc.
 
 ## 4. Après la création
 
-- Envoyer l'adresse de la chaîne (ex. `https://www.youtube.com/@miraagro`) pour
+- Envoyer l'adresse de la chaîne (`https://www.youtube.com/@miraagrobf`) pour
   ajouter le bouton YouTube dans le pied de page du site.
 - Partager chaque nouvelle vidéo sur WhatsApp (statut et groupes de producteurs)
   et sur Facebook.
