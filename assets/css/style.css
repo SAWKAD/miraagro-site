@@ -193,6 +193,7 @@ a:hover { color: var(--vert-fonce); }
 .pied { background: var(--vert-fonce); color: var(--sur-vert-doux); padding: 40px 0 28px; font-size: 14px; }
 .pied__haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
 .pied a { color: #FFFFFF; }
+.pied__youtube { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-weight: 600; }
 .pied nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .pied__bas { border-top: 1px solid rgba(255,255,255,.12); padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 

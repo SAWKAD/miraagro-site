@@ -73,8 +73,8 @@ jobs:
             exit 1
           fi
 
-          # Fichiers du site à envoyer (tout sauf la configuration GitHub et le README)
-          mapfile -t FILES < <(git ls-files | grep -v -E '^(\.github/|README\.md$|CNAME$)')
+          # Fichiers du site à envoyer (tout sauf la configuration GitHub, le README et le kit YouTube)
+          mapfile -t FILES < <(git ls-files | grep -v -E '^(\.github/|youtube/|README\.md$|CNAME$)')
           mapfile -t DIRS < <(printf '%s\n' "${FILES[@]}" | xargs -n1 dirname | sort -u)
 
           # Créer les dossiers manquants (une erreur « existe déjà » est ignorée)
