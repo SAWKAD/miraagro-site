@@ -44,20 +44,21 @@ YouTube Studio → **Personnalisation** :
 ```
 MIRA AGRO rend la mécanisation agricole accessible à chaque producteur du Burkina Faso.
 
-Sur cette chaîne :
-• Démonstrations de motoculteurs 7,5 HP et 9 HP diesel au champ
-• Conseils pour bien choisir sa machine selon sa surface
-• Tutoriels d'entretien : vidange, filtre à air, réglages
-• Témoignages de producteurs équipés par MIRA AGRO
+Nos équipements :
+• Motoculteurs et accessoires : labour, semis, buttage, sarclage, transport
+• Moulins pour la transformation des céréales
+• Décortiqueuses pour préparer vos récoltes
+• Systèmes d'irrigation pour produire toute l'année
 
-Motoculteurs garantis 1 an, mise en service et formation à la livraison.
+Sur cette chaîne : démonstrations au champ, conseils pour bien choisir sa machine, tutoriels d'entretien et témoignages de producteurs.
+
+Conseil, livraison, mise en service, formation, entretien et pièces détachées.
 
 📍 Ouaga, Karpala, non loin du château d'eau
 📞 Tél. / WhatsApp : 76 20 52 00 / 64 64 04 44
 🕗 Du lundi au dimanche, 8 h – 17 h 30
-🌐 miraagro.bf
 
-Abonnez-vous et activez la cloche pour ne manquer aucune vidéo.
+Abonnez-vous pour ne manquer aucune vidéo.
 ```
 
 ### Liens de la chaîne
@@ -70,7 +71,7 @@ Abonnez-vous et activez la cloche pour ne manquer aucune vidéo.
 ### Mots-clés de la chaîne
 
 ```
-MIRA AGRO, motoculteur, motoculteur Burkina Faso, motoculteur diesel, mécanisation agricole, agriculture Burkina Faso, Ouagadougou, labour, semoir, charrue, butteuse, fraise rotative, matériel agricole, MIRA ÉLEVAGE
+MIRA AGRO, motoculteur, motoculteur Burkina Faso, motoculteur diesel, moulin, décortiqueuse, irrigation, mécanisation agricole, agriculture Burkina Faso, Ouagadougou, labour, semoir, charrue, butteuse, fraise rotative, matériel agricole, MIRA ÉLEVAGE
 ```
 
 Pays de la chaîne : **Burkina Faso**. Langue : **Français**.
