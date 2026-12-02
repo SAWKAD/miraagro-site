@@ -23,6 +23,9 @@ concurrency:
   group: deploiement-ikacloud
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
   envoi:
     runs-on: ubuntu-latest
@@ -36,6 +39,17 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1.49.1
           npx playwright install --with-deps chromium
           node outils/generer-catalogue.cjs catalogue-mira-agro.pdf
+
+      - name: Publier le catalogue PDF (téléchargé via miraagro.bf/catalogue-mira-agro.pdf)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view catalogue >/dev/null 2>&1; then
+            gh release create catalogue --title "Catalogue MIRA AGRO" --notes "Catalogue PDF généré automatiquement à partir des produits du site." --latest=false
+          fi
+          gh release upload catalogue catalogue-mira-agro.pdf --clobber
+          echo "Catalogue publié : https://github.com/${GITHUB_REPOSITORY}/releases/download/catalogue/catalogue-mira-agro.pdf"
 
       - name: Déposer les fichiers dans cPanel
         env:
@@ -81,7 +95,7 @@ jobs:
           fi
 
           # Fichiers du site à envoyer (tout sauf la configuration GitHub, le README et le kit YouTube)
-          mapfile -t FILES < <( { git ls-files; echo catalogue-mira-agro.pdf; } | grep -v -E '^(\.github/|youtube/|outils/|README\.md$|CNAME$)' | sort -u)
+          mapfile -t FILES < <(git ls-files | grep -v -E '^(\.github/|youtube/|outils/|README\.md$|CNAME$|\.gitignore$)')
           mapfile -t DIRS < <(printf '%s\n' "${FILES[@]}" | xargs -n1 dirname | sort -u)
 
           # Créer les dossiers manquants (une erreur « existe déjà » est ignorée)

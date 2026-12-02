@@ -223,7 +223,7 @@
     c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
     var g = c.getContext("2d"); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, c.width, c.height);
     g.drawImage(im, 0, 0, c.width, c.height);
-    im.src = c.toDataURL("image/jpeg", png ? 0.9 : 0.66);
+    im.src = c.toDataURL("image/jpeg", png ? 0.9 : 0.68);
     return charge(im);
   };
   var imgs = Array.prototype.slice.call(document.images);

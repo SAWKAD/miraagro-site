@@ -6,6 +6,9 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://miraagro.bf%{REQUEST_URI} [L,R=301]
 
+# Le catalogue PDF est stocké sur GitHub (régénéré à chaque mise en ligne)
+RewriteRule ^catalogue-mira-agro\.pdf$ https://github.com/SAWKAD/miraagro-site/releases/download/catalogue/catalogue-mira-agro.pdf [L,R=302]
+
 # Pas de liste de fichiers si une page manque
 Options -Indexes
 
