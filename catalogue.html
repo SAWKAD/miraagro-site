@@ -210,11 +210,27 @@
 
   document.getElementById("catalogue").innerHTML = pages.join("");
 
-  // Signale au générateur PDF que tout est chargé (polices et images)
+  // Allège les photos (taille adaptée à l'impression) pour garder un PDF léger,
+  // puis signale au générateur PDF que tout est prêt.
+  var charge = function (im) { return im.complete ? Promise.resolve() : new Promise(function (r) { im.onload = im.onerror = r; }); };
+  var alleger = function (im) {
+    var src = im.getAttribute("src") || "";
+    var jpeg = /\.jpe?g$/i.test(src), png = /\.png$/i.test(src);
+    if (!(jpeg || png) || !im.naturalWidth) return Promise.resolve();
+    var max = png ? (im.closest(".entete") ? 480 : 700) : (im.classList.contains("couv__photo") ? 1150 : 720);
+    var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+    var c = document.createElement("canvas");
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    var g = c.getContext("2d"); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(im, 0, 0, c.width, c.height);
+    im.src = c.toDataURL("image/jpeg", png ? 0.9 : 0.66);
+    return charge(im);
+  };
   var imgs = Array.prototype.slice.call(document.images);
-  Promise.all([document.fonts ? document.fonts.ready : Promise.resolve()].concat(imgs.map(function (im) {
-    return im.complete ? Promise.resolve() : new Promise(function (r) { im.onload = im.onerror = r; });
-  }))).then(function () { window.CATALOGUE_PRET = true; });
+  Promise.all(imgs.map(charge))
+    .then(function () { return Promise.all(imgs.map(alleger)); })
+    .then(function () { return document.fonts ? document.fonts.ready : null; })
+    .then(function () { window.CATALOGUE_PRET = true; });
 })();
 </script>
 </body>
