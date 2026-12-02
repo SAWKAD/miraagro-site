@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue MIRA AGRO</title>
+<meta name="description" content="Catalogue imprimable des équipements MIRA AGRO : motoculteurs, accessoires, prix et contacts.">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  CATALOGUE PAPIER MIRA AGRO
+  Cette page est générée à partir de assets/js/produits.js : elle se met à jour
+  toute seule quand on ajoute ou modifie un produit. À chaque mise en ligne,
+  outils/generer-catalogue.cjs l'imprime en PDF (catalogue-mira-agro.pdf).
+-->
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --vert: #0E4A2B; --vert-fonce: #0A3820; --vert-moyen: #16603A; --vert-texte: #2F6B37;
+    --vert-clair: #9FD3A6; --orange: #F28C28; --orange-texte: #A04A06; --rouge-promo: #B3360A;
+    --creme: #F7F5EF; --gris-photo: #E9ECE8; --bord: #E4E0D5; --texte: #17251C; --texte-doux: #4A5A4E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #8A8F88; }
+  body { font-family: Inter, Arial, sans-serif; color: var(--texte); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { font-family: Archivo, Inter, sans-serif; }
+  .page { width: 210mm; height: 297mm; margin: 8mm auto; background: #FFFFFF; position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2mm 6mm rgba(0,0,0,.25); }
+  @media print { html { background: none; } .page { margin: 0; box-shadow: none; page-break-after: always; } .page:last-child { page-break-after: auto; } }
+
+  /* Couverture */
+  .couv__haut { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 22mm 18mm 0; text-align: center; }
+  .couv__logo { width: 92mm; }
+  .couv__titre { margin-top: 12mm; font-size: 34pt; font-weight: 800; color: var(--vert); line-height: 1.05; }
+  .couv__titre span { color: var(--orange); }
+  .couv__sous { margin-top: 5mm; font-size: 12.5pt; color: var(--texte-doux); }
+  .couv__photo { margin-top: 10mm; width: 174mm; height: 92mm; object-fit: cover; border-radius: 4mm; }
+  .couv__pastilles { display: flex; gap: 3mm; justify-content: center; margin-top: 7mm; flex-wrap: wrap; }
+  .pastille { background: var(--creme); border: 0.3mm solid var(--bord); color: var(--vert); font-weight: 700; font-size: 10pt; padding: 2mm 4mm; border-radius: 10mm; }
+  .couv__bas { background: var(--vert); color: #FFFFFF; padding: 9mm 18mm; display: flex; justify-content: space-between; align-items: center; gap: 8mm; border-top: 2.5mm solid var(--orange); }
+  .couv__bas strong { font-family: Archivo, sans-serif; font-size: 14pt; display: block; margin-bottom: 1.5mm; }
+  .couv__bas p { font-size: 10pt; line-height: 1.55; color: #D6E6DA; }
+  .edition { font-size: 9.5pt; color: var(--vert-clair); text-align: right; font-weight: 600; }
+
+  /* En-tête et pied des pages intérieures */
+  .entete { display: flex; justify-content: space-between; align-items: center; padding: 9mm 14mm 5mm; border-bottom: 0.5mm solid var(--bord); }
+  .entete img { height: 13mm; }
+  .entete span { font-size: 9pt; color: var(--texte-doux); font-weight: 600; letter-spacing: .4pt; text-transform: uppercase; }
+  .pied { margin-top: auto; background: var(--vert); color: #D6E6DA; font-size: 8.5pt; padding: 4mm 14mm; display: flex; justify-content: space-between; gap: 4mm; }
+  .pied b { color: #FFFFFF; }
+  .contenu { padding: 7mm 14mm 6mm; display: flex; flex-direction: column; gap: 6mm; flex: 1 1 0; min-height: 0; }
+  .categorie { display: flex; align-items: baseline; gap: 3mm; }
+  .categorie h2 { font-size: 19pt; font-weight: 800; color: var(--vert); }
+  .categorie span { font-size: 10pt; color: var(--texte-doux); }
+
+  /* Fiches produits : 2 par page */
+  .fiche { flex: 1 1 0; display: flex; gap: 6mm; border: 0.4mm solid var(--bord); border-radius: 3.5mm; overflow: hidden; background: #FFFFFF; min-height: 0; }
+  .fiche__photo { width: 72mm; flex-shrink: 0; background: var(--gris-photo); position: relative; }
+  .fiche__photo img { position: absolute; left: 0; right: 0; top: 13mm; bottom: 0; width: 100%; height: calc(100% - 13mm); display: block; }
+  .fiche__vide { position: absolute; top: 13mm; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2mm; color: #6B6455; font-weight: 600; font-size: 9.5pt; border: 0.5mm dashed #C9C2AE; border-radius: 2mm; margin: 0 4mm 4mm; width: calc(100% - 8mm); height: calc(100% - 4mm); }
+  .badge-hp { position: absolute; top: 3.5mm; left: 3.5mm; background: var(--vert); color: #FFFFFF; font-family: Archivo, sans-serif; font-weight: 800; font-size: 11pt; padding: 1mm 2.5mm; border-radius: 1.5mm; }
+  .badge-promo { position: absolute; top: 3mm; right: 3mm; background: #FFFFFF; border: 0.6mm solid var(--orange); color: var(--rouge-promo); font-family: Archivo, sans-serif; font-weight: 800; font-size: 9.5pt; padding: 0.8mm 2.5mm; border-radius: 10mm; }
+  .fiche__corps { flex: 1; padding: 5mm 5mm 5mm 0; display: flex; flex-direction: column; gap: 2.4mm; min-width: 0; }
+  .fiche__nom { font-size: 15pt; font-weight: 800; color: var(--vert); line-height: 1.15; }
+  .fiche__sous { font-size: 9pt; color: var(--texte-doux); margin-top: -1mm; }
+  .fiche__desc { font-size: 9pt; line-height: 1.45; }
+  .infos { display: flex; flex-wrap: wrap; gap: 1.5mm 5mm; font-size: 9pt; color: var(--texte-doux); }
+  .infos b { color: var(--vert); }
+  .etiquette { font-size: 7.5pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; color: var(--vert-texte); }
+  .accessoires { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 4mm; font-size: 9pt; margin-top: 1mm; }
+  .accessoires li { display: flex; gap: 1.5mm; align-items: flex-start; }
+  .accessoires li::before { content: "✓"; color: #D9731A; font-weight: 800; }
+  .fiche__bas { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 3mm; border-top: 0.3mm solid var(--bord); padding-top: 2.5mm; }
+  .prix__ancien { font-size: 8.5pt; color: var(--texte-doux); white-space: nowrap; }
+  .prix { font-family: Archivo, sans-serif; font-size: 19pt; font-weight: 800; line-height: 1.1; }
+  .prix small { font-size: 10pt; }
+  .garantie { font-size: 8.5pt; font-weight: 700; color: var(--vert-texte); text-align: right; white-space: nowrap; }
+  .garantie span { display: block; font-weight: 600; color: #128C4A; margin-top: 0.8mm; }
+
+  /* Dernière page */
+  .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; }
+  .service { background: var(--creme); border-radius: 3mm; padding: 4.5mm 5mm; }
+  .service h3 { font-size: 11.5pt; color: var(--vert); margin-bottom: 1.5mm; }
+  .service p { font-size: 9pt; line-height: 1.45; color: var(--texte-doux); }
+  .etapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
+  .etape { border: 0.4mm solid var(--bord); border-radius: 3mm; padding: 4mm; }
+  .etape b { display: inline-flex; width: 7mm; height: 7mm; border-radius: 50%; background: var(--orange); color: #1A1A1A; align-items: center; justify-content: center; font-family: Archivo, sans-serif; margin-bottom: 2mm; }
+  .etape h3 { font-size: 10pt; margin-bottom: 1mm; }
+  .etape p { font-size: 8.5pt; color: var(--texte-doux); line-height: 1.4; }
+  .contact { background: var(--vert); color: #FFFFFF; border-radius: 4mm; padding: 7mm; display: flex; gap: 7mm; align-items: center; }
+  .contact__texte { flex: 1; }
+  .contact__texte h2 { font-size: 17pt; margin-bottom: 3mm; }
+  .contact__texte p { font-size: 10pt; line-height: 1.7; color: #D6E6DA; }
+  .contact__texte p b { color: #FFFFFF; }
+  .qr { display: flex; gap: 5mm; }
+  .qr figure { background: #FFFFFF; border-radius: 2.5mm; padding: 3mm; text-align: center; color: var(--texte); }
+  .qr img { width: 27mm; height: 27mm; display: block; }
+  .qr figcaption { font-size: 8pt; font-weight: 700; margin-top: 1.5mm; }
+  .titre-section { font-size: 15pt; font-weight: 800; color: var(--vert); }
+  .note { font-size: 8pt; color: var(--texte-doux); }
+</style>
+</head>
+<body>
+<main id="catalogue"></main>
+<noscript>Ce catalogue nécessite JavaScript.</noscript>
+<script src="assets/js/produits.js"></script>
+<script>
+(function () {
+  var produits = window.MIRA_PRODUITS || [];
+  var e = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var d = new Date();
+  var edition = "Édition " + mois[d.getMonth()] + " " + d.getFullYear();
+  var CATS = ["Motoculteurs", "Moulins", "Décortiqueuses", "Irrigation"];
+
+  var piedHtml = function (n) {
+    return '<footer class="pied"><span><b>MIRA AGRO</b> · Ouaga, Karpala, non loin du château d\'eau · Ouvert 7j/7, 8h – 17h30</span>' +
+      '<span>WhatsApp <b>76 20 52 00</b> · <b>miraagro.bf</b> · p. ' + n + '</span></footer>';
+  };
+  var enteteHtml = '<header class="entete"><img src="assets/images/logo-mira-agro.png" alt="MIRA AGRO"><span>Catalogue · ' + e(edition) + '</span></header>';
+
+  var fiche = function (p) {
+    var photo = p.image
+      ? '<img src="' + e(p.image) + '" alt="' + e(p.nom) + '" style="object-fit:' + (p.cadrage || "contain") + '">'
+      : '<div class="fiche__vide"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Photo à venir</div>';
+    var infos = [];
+    if (p.moteur) infos.push("<span><b>Moteur :</b> " + e(p.moteur) + "</span>");
+    (p.capacites || []).forEach(function (c) { infos.push("<span><b>" + e(c[0]) + " :</b> " + e(c[1]) + "</span>"); });
+    var acc = (p.accessoires || []).map(function (a) { return "<li>" + e(a) + "</li>"; }).join("");
+    return '<article class="fiche">' +
+      '<div class="fiche__photo">' + photo +
+        (p.puissance ? '<span class="badge-hp">' + e(p.puissance) + "</span>" : "") +
+        (p.promo ? '<span class="badge-promo">PROMO ' + e(p.promo) + "</span>" : "") +
+      "</div>" +
+      '<div class="fiche__corps">' +
+        '<h3 class="fiche__nom">' + e(p.nom) + "</h3>" +
+        (p.sousTitre ? '<p class="fiche__sous">' + e(p.sousTitre) + "</p>" : "") +
+        (p.description ? '<p class="fiche__desc">' + e(p.description) + "</p>" : "") +
+        (infos.length ? '<div class="infos">' + infos.join("") + "</div>" : "") +
+        (acc ? '<div><p class="etiquette">Accessoires inclus</p><ul class="accessoires">' + acc + "</ul></div>" : "") +
+        '<div class="fiche__bas"><div>' +
+          (p.ancienPrix ? '<p class="prix__ancien">Prix promo, au lieu de <s>' + e(p.ancienPrix) + " FCFA</s></p>" : "") +
+          '<p class="prix">' + e(p.prix) + " <small>FCFA</small></p></div>" +
+          '<p class="garantie">' + (p.categorie === "Motoculteurs" ? "Garantie 1 an" : "") + "<span>WhatsApp : 76 20 52 00</span></p>" +
+        "</div>" +
+      "</div>" +
+    "</article>";
+  };
+
+  var pages = [];
+  // Couverture
+  var photoCouv = (produits.filter(function (p) { return p.image && p.cadrage === "cover"; })[0] || produits.filter(function (p) { return p.image; })[0] || {}).image;
+  pages.push('<section class="page">' +
+    '<div class="couv__haut">' +
+      '<img class="couv__logo" src="assets/images/logo-mira-agro-empile.png" alt="MIRA AGRO">' +
+      '<h1 class="couv__titre">Catalogue <span>des équipements</span></h1>' +
+      '<p class="couv__sous">La mécanisation agricole à la portée de chaque producteur</p>' +
+      (photoCouv ? '<img class="couv__photo" src="' + e(photoCouv) + '" alt="">' : "") +
+      '<div class="couv__pastilles"><span class="pastille">Accessoires inclus</span><span class="pastille">Garantie 1 an sur les motoculteurs</span><span class="pastille">Paiement en plusieurs tranches</span><span class="pastille">Livraison au Burkina et en Afrique de l\'Ouest</span></div>' +
+    "</div>" +
+    '<div class="couv__bas"><div><strong>MIRA AGRO</strong><p>Ouaga, Karpala, non loin du château d\'eau – Burkina Faso<br>Tél. / WhatsApp : 76 20 52 00 / 64 64 04 44<br>contact@miraagro.bf · www.miraagro.bf</p></div>' +
+    '<p class="edition">' + e(edition) + "<br>Prix en FCFA</p></div>" +
+  "</section>");
+
+  // Produits : 2 fiches par page, regroupées par catégorie
+  var num = 2;
+  CATS.concat(produits.map(function (p) { return p.categorie; }).filter(function (c, i, a) { return CATS.indexOf(c) < 0 && a.indexOf(c) === i; }))
+    .forEach(function (cat) {
+      var liste = produits.filter(function (p) { return p.categorie === cat; });
+      for (var i = 0; i < liste.length; i += 2) {
+        var titre = i === 0 ? '<div class="categorie"><h2>' + e(cat) + "</h2><span>" + liste.length + (liste.length > 1 ? " modèles" : " modèle") + "</span></div>" : "";
+        pages.push('<section class="page">' + enteteHtml + '<div class="contenu">' + titre +
+          liste.slice(i, i + 2).map(fiche).join("") +
+          (liste.slice(i, i + 2).length === 1 ? '<div style="flex:1"></div>' : "") +
+          "</div>" + piedHtml(num++) + "</section>");
+      }
+    });
+
+  // Dernière page : services, commande, contact
+  var autres = CATS.filter(function (c) { return !produits.some(function (p) { return p.categorie === c; }); });
+  pages.push('<section class="page">' + enteteHtml + '<div class="contenu">' +
+    '<h2 class="titre-section">Nos services</h2>' +
+    '<div class="services">' +
+      '<div class="service"><h3>Conseil avant achat</h3><p>Nous étudions vos cultures, vos surfaces et votre budget pour vous orienter vers la bonne machine.</p></div>' +
+      '<div class="service"><h3>Livraison</h3><p>Partout au Burkina Faso et dans les autres pays d\'Afrique de l\'Ouest. Hors de Ouagadougou, les frais de livraison sont à la charge du client.</p></div>' +
+      '<div class="service"><h3>Installation et formation</h3><p>Montage, réglages et premier démarrage avec vous. Nous montrons à vos opérateurs comment utiliser et entretenir la machine.</p></div>' +
+      '<div class="service"><h3>Garantie et entretien</h3><p>Tous nos motoculteurs sont garantis une année. Pièces détachées disponibles en magasin, réparations dans notre atelier de Karpala.</p></div>' +
+      '<div class="service"><h3>Facilités de paiement</h3><p>Payez votre machine en plusieurs tranches. Elle vous est remise une fois le paiement soldé.</p></div>' +
+      '<div class="service"><h3>' + (autres.length ? "Autres équipements" : "Tous nos équipements") + "</h3><p>" +
+        (autres.length ? e(autres.join(", ").toLowerCase()) + " : contactez-nous pour connaître les modèles disponibles et leurs prix." : "Retrouvez le catalogue à jour sur www.miraagro.bf.") + "</p></div>" +
+    "</div>" +
+    '<h2 class="titre-section">Comment commander ?</h2>' +
+    '<div class="etapes">' +
+      '<div class="etape"><b>1</b><h3>Contactez-nous</h3><p>Par téléphone, WhatsApp ou au magasin.</p></div>' +
+      '<div class="etape"><b>2</b><h3>Conseil</h3><p>Nous échangeons sur vos cultures et vos besoins.</p></div>' +
+      '<div class="etape"><b>3</b><h3>Devis</h3><p>Un prix clair, équipement et services compris.</p></div>' +
+      '<div class="etape"><b>4</b><h3>Livraison</h3><p>Mise en route et prise en main avec vous.</p></div>' +
+    "</div>" +
+    '<div class="contact"><div class="contact__texte"><h2>Parlons de votre projet</h2>' +
+      "<p><b>Magasin :</b> Ouaga, Karpala, non loin du château d'eau – Burkina Faso<br>" +
+      "<b>Horaires :</b> du lundi au dimanche, de 8h à 17h30<br>" +
+      "<b>Tél. / WhatsApp :</b> 76 20 52 00 / 64 64 04 44<br>" +
+      "<b>E-mail :</b> contact@miraagro.bf<br><b>Site :</b> www.miraagro.bf</p></div>" +
+      '<div class="qr"><figure><img src="assets/images/qr-whatsapp.svg" alt="QR code WhatsApp"><figcaption>Commander<br>sur WhatsApp</figcaption></figure>' +
+      '<figure><img src="assets/images/qr-site.svg" alt="QR code du site"><figcaption>Voir le site<br>miraagro.bf</figcaption></figure></div>' +
+    "</div>" +
+    '<p class="note">Prix en FCFA, valables à la date d\'édition et dans la limite des stocks disponibles. Photos non contractuelles. Catalogue à jour : www.miraagro.bf/catalogue-mira-agro.pdf</p>' +
+    "</div>" + piedHtml(num) + "</section>");
+
+  document.getElementById("catalogue").innerHTML = pages.join("");
+
+  // Signale au générateur PDF que tout est chargé (polices et images)
+  var imgs = Array.prototype.slice.call(document.images);
+  Promise.all([document.fonts ? document.fonts.ready : Promise.resolve()].concat(imgs.map(function (im) {
+    return im.complete ? Promise.resolve() : new Promise(function (r) { im.onload = im.onerror = r; });
+  }))).then(function () { window.CATALOGUE_PRET = true; });
+})();
+</script>
+</body>
+</html>

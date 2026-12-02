@@ -15,6 +15,8 @@ Site statique (HTML, CSS, JavaScript), sans base de données : il peut être hé
 | `assets/js/main.js` | Menu mobile, catalogue, formulaire WhatsApp |
 | `assets/css/style.css` | Couleurs et mise en page |
 | `assets/images/` | Logo et photos |
+| `catalogue.html` | Catalogue papier (A4), construit à partir de `produits.js` |
+| `outils/generer-catalogue.cjs` | Transforme `catalogue.html` en `catalogue-mira-agro.pdf` (lancé automatiquement à chaque mise en ligne) |
 | `youtube/` | Kit de la chaîne YouTube (bannière, logo, miniatures, guide) |
 
 ## Modifier un prix ou ajouter un produit

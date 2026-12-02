@@ -30,6 +30,13 @@ jobs:
       - name: Récupérer les fichiers du site
         uses: actions/checkout@v4
 
+      - name: Générer le catalogue PDF à partir des produits du site
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node outils/generer-catalogue.cjs catalogue-mira-agro.pdf
+
       - name: Déposer les fichiers dans cPanel
         env:
           CP_USER: ${{ secrets.FTP_USERNAME }}
@@ -74,7 +81,7 @@ jobs:
           fi
 
           # Fichiers du site à envoyer (tout sauf la configuration GitHub, le README et le kit YouTube)
-          mapfile -t FILES < <(git ls-files | grep -v -E '^(\.github/|youtube/|README\.md$|CNAME$)')
+          mapfile -t FILES < <( { git ls-files; echo catalogue-mira-agro.pdf; } | grep -v -E '^(\.github/|youtube/|outils/|README\.md$|CNAME$)' | sort -u)
           mapfile -t DIRS < <(printf '%s\n' "${FILES[@]}" | xargs -n1 dirname | sort -u)
 
           # Créer les dossiers manquants (une erreur « existe déjà » est ignorée)

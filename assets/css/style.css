@@ -239,3 +239,10 @@ a:hover { color: var(--vert-fonce); }
 .fiche__magasin { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--texte-doux); border-top: 1px dashed var(--bord); padding-top: 12px; }
 .fiche__magasin svg { flex-shrink: 0; margin-top: 2px; color: var(--vert-texte); }
 .accessoires li svg { flex-shrink: 0; }
+
+/* Bandeau « Catalogue à télécharger » */
+.telecharger { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; background: #FFFFFF; border: 2px solid var(--vert); border-radius: var(--rayon); padding: 24px; }
+.telecharger svg { flex-shrink: 0; }
+.telecharger__texte { flex: 1 1 280px; min-width: 0; }
+.telecharger__texte h2 { font-size: 22px; font-weight: 800; color: var(--vert); margin-bottom: 4px; }
+.telecharger__texte p { font-size: 15px; line-height: 1.55; color: var(--texte-doux); }
