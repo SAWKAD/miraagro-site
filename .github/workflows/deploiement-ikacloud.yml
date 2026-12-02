@@ -106,11 +106,12 @@ jobs:
             d=$(dirname "$f"); target="$BASE"; [ "$d" != "." ] && target="${BASE}/${d}"
             ok=0
             for essai in 1 2 3; do
-              r=$(api --max-time 120 -F "dir=${target}" -F "overwrite=1" -F "file-1=@${f}" \
-                    "https://${HOST}/execute/Fileman/upload_files" 2>/dev/null || true)
+              r=$(api --max-time 180 -w '\nHTTP %{http_code} · %{size_upload} octets envoyés' -F "dir=${target}" -F "overwrite=1" -F "file-1=@${f}" \
+                    "https://${HOST}/execute/Fileman/upload_files" 2>/tmp/curl-err || true)
+              diag="$(tail -n1 <<<"$r") $(head -c 200 /tmp/curl-err)"; r=$(sed '$d' <<<"$r")
               if [ "$(echo "$r" | jq -r '.status // 0' 2>/dev/null)" = "1" ] && \
                  [ "$(echo "$r" | jq -r '.data.failed // 1' 2>/dev/null)" = "0" ]; then ok=1; break; fi
-              echo "  nouvel essai pour ${f} (${essai})"; sleep 5
+              echo "  nouvel essai pour ${f} (${essai}) : ${diag}"; echo "$r" | head -c 300; echo; sleep 5
             done
             if [ "$ok" != "1" ]; then
               echo "::error::Échec de l'envoi de ${f}"; echo "$r" | head -c 400; exit 1
