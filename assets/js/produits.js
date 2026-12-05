@@ -114,7 +114,7 @@ window.MIRA_PRODUITS = [
     sousTitre: "Le plus puissant de notre gamme",
     description: "Avec 18 HP en diesel, c'est le motoculteur le plus puissant de notre gamme, pour les travaux du sol les plus durs. Ses deux charrues, à disque et à soc, sa fraise rotative et son semoir s'adaptent à différents types de sols. Un choix solide pour les grandes surfaces et les groupements.",
     moteur: "Diesel",
-    image: "",
+    image: "assets/images/motoculteur-bonland-18hp.jpg",
     cadrage: "contain",
     capacites: [],
     accessoires: ["Charrue à disque", "Fraise rotative", "Charrue à soc", "Semoir"],
