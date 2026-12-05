@@ -149,7 +149,7 @@ window.MIRA_PRODUITS = [
     cadrage: "cover",
     capacites: [["Débit", "42 m³/h (42 000 L/h)"], ["Entrée / sortie", "80 mm (3 pouces)"], ["Hauteur de refoulement", "25 m"], ["Profondeur d'aspiration", "7 m"], ["Poids", "25 kg"]],
     accessoires: ["2 raccords de tuyau", "Crépine d'aspiration", "Colliers de serrage", "Pieds anti-vibrations"],
-    prix: "",
+    prix: "95 000",
     ancienPrix: "",
     promo: "",
     aLaUne: false
