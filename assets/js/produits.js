@@ -253,6 +253,54 @@ window.MIRA_PRODUITS = [
     ancienPrix: "",
     promo: "",
     aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 100 m",
+    nom: "Canon d'irrigation 100 m",
+    sousTitre: "Arrosage sur un cercle de 100 m de diamètre",
+    description: "Un canon d'irrigation puissant qui arrose un cercle de 100 m de diamètre. Branché sur une motopompe de 80 mm, il couvre rapidement de grandes parcelles. Vendu seul : idéal si vous avez déjà votre motopompe et vos tuyaux.",
+    moteur: "",
+    image: "",
+    cadrage: "contain",
+    capacites: [["Diamètre d'arrosage", "100 m"], ["Motopompe conseillée", "Yomi Top 80 mm"]],
+    accessoires: [],
+    prix: "155 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 50 m",
+    nom: "Canon d'irrigation 50 m",
+    sousTitre: "Arrosage sur un cercle de 50 m de diamètre",
+    description: "Un canon d'irrigation qui arrose un cercle de 50 m de diamètre, pour les parcelles moyennes et le maraîchage. Branché sur une motopompe de 80 mm. Vendu seul : idéal si vous avez déjà votre motopompe et vos tuyaux.",
+    moteur: "",
+    image: "",
+    cadrage: "contain",
+    capacites: [["Diamètre d'arrosage", "50 m"], ["Motopompe conseillée", "Yomi Top 80 mm"]],
+    accessoires: [],
+    prix: "75 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 40 m",
+    nom: "Canon d'irrigation 40 m",
+    sousTitre: "Arrosage sur un cercle de 40 m de diamètre",
+    description: "Un canon d'irrigation compact qui arrose un cercle de 40 m de diamètre, parfait pour les jardins et les petites parcelles. Branché sur une motopompe de 50 mm. Vendu seul : idéal si vous avez déjà votre motopompe et vos tuyaux.",
+    moteur: "",
+    image: "",
+    cadrage: "contain",
+    capacites: [["Diamètre d'arrosage", "40 m"], ["Motopompe conseillée", "Yomi Top 50 mm"]],
+    accessoires: [],
+    prix: "55 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
   }
 ];
 
