@@ -236,6 +236,23 @@ window.MIRA_PRODUITS = [
     ancienPrix: "",
     promo: "",
     aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Kit 40 m",
+    nom: "Kit asperseur 40 m",
+    sousTitre: "Le kit d'arrosage pour le maraîchage et les petites parcelles",
+    description: "Un kit d'irrigation complet et économique : la motopompe Yomi Top 50 mm aspire l'eau et le canon d'arrosage la projette sur un cercle de 40 m de diamètre. Idéal pour le maraîchage, les jardins et les petites parcelles en saison sèche.",
+    moteur: "Essence",
+    image: "",
+    cadrage: "cover",
+    capacites: [["Diamètre d'arrosage", "40 m"], ["Débit de la pompe", "36 m³/h"]],
+    titreListe: "Contenu du kit",
+    accessoires: ["Canon d'irrigation", "Motopompe Yomi Top 50 mm", "Tuyau 50 mm × 50 m", "Tuyau d'aspiration 5 m"],
+    prix: "155 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
   }
 ];
 
