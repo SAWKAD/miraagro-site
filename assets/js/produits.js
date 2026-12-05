@@ -153,6 +153,22 @@ window.MIRA_PRODUITS = [
     ancienPrix: "",
     promo: "",
     aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 50 mm",
+    nom: "Motopompe Agbon 50 mm",
+    sousTitre: "Compacte, idéale pour les jardins et les petites parcelles",
+    description: "Une motopompe compacte et légère qui pompe jusqu'à 24 000 litres d'eau par heure depuis un puits, un forage ou une retenue d'eau. Elle aspire jusqu'à 7 m de profondeur et envoie l'eau jusqu'à 30 m de hauteur. Parfaite pour le maraîchage et l'arrosage en saison sèche.",
+    moteur: "AP170, 4,2 kW (environ 5,7 ch)",
+    image: "assets/images/motopompe-agbon-50mm.jpg",
+    cadrage: "cover",
+    capacites: [["Débit", "24 m³/h (24 000 L/h)"], ["Entrée / sortie", "50 mm (2 pouces)"], ["Hauteur de refoulement", "30 m"], ["Profondeur d'aspiration", "7 m"], ["Poids", "22 kg"]],
+    accessoires: ["2 raccords de tuyau", "Crépine d'aspiration", "Collier de serrage", "Pieds anti-vibrations"],
+    prix: "90 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
   }
 ];
 
