@@ -301,6 +301,38 @@ window.MIRA_PRODUITS = [
     ancienPrix: "",
     promo: "",
     aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 80 mm",
+    nom: "Tuyau flexible de refoulement 80 mm – 50 m",
+    sousTitre: "Rouleau de 50 m pour amener l'eau de la motopompe au champ",
+    description: "Un tuyau flexible de refoulement de 80 mm de diamètre, en rouleau de 50 m. Il se branche à la sortie de la motopompe pour amener l'eau jusqu'à vos cultures ou jusqu'au canon d'arrosage. Léger à dérouler et facile à ranger après usage.",
+    moteur: "",
+    image: "",
+    cadrage: "contain",
+    capacites: [["Diamètre", "80 mm"], ["Longueur", "50 m"], ["Motopompe compatible", "Motopompes 80 mm"]],
+    accessoires: [],
+    prix: "22 500",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 50 mm",
+    nom: "Tuyau flexible de refoulement 50 mm – 50 m",
+    sousTitre: "Rouleau de 50 m pour amener l'eau de la motopompe au champ",
+    description: "Un tuyau flexible de refoulement de 50 mm de diamètre, en rouleau de 50 m. Il se branche à la sortie de la motopompe pour amener l'eau jusqu'à vos cultures ou jusqu'au canon d'arrosage. Léger à dérouler et facile à ranger après usage.",
+    moteur: "",
+    image: "",
+    cadrage: "contain",
+    capacites: [["Diamètre", "50 mm"], ["Longueur", "50 m"], ["Motopompe compatible", "Motopompes 50 mm"]],
+    accessoires: [],
+    prix: "17 500",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
   }
 ];
 
