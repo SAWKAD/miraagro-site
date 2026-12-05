@@ -138,7 +138,7 @@
         (p.sousTitre ? '<p class="fiche__sous">' + e(p.sousTitre) + "</p>" : "") +
         (p.description ? '<p class="fiche__desc">' + e(p.description) + "</p>" : "") +
         (infos.length ? '<div class="infos">' + infos.join("") + "</div>" : "") +
-        (acc ? '<div><p class="etiquette">Accessoires inclus</p><ul class="accessoires">' + acc + "</ul></div>" : "") +
+        (acc ? '<div><p class="etiquette">' + e(p.titreListe || "Accessoires inclus") + '</p><ul class="accessoires">' + acc + "</ul></div>" : "") +
         '<div class="fiche__bas"><div>' +
           (p.ancienPrix ? '<p class="prix__ancien">Prix promo, au lieu de <s>' + e(p.ancienPrix) + " FCFA</s></p>" : "") +
           (p.prix ? '<p class="prix">' + e(p.prix) + " <small>FCFA</small></p>" : '<p class="prix" style="font-size:14pt">Prix sur demande</p>') + "</div>" +

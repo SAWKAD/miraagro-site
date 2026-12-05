@@ -54,7 +54,7 @@
         '<div class="fiche__corps">' +
           '<div><h2 class="fiche__nom">' + echapper(p.nom) + '</h2><p class="fiche__sous">' + echapper(p.sousTitre || "") + "</p></div>" +
           desc + moteur + capsBloc +
-          (acc ? '<div style="flex-grow:1"><p class="etiquette" style="color:var(--vert-texte)">Accessoires inclus</p><ul class="accessoires">' + acc + "</ul></div>" : '<div style="flex-grow:1"></div>') +
+          (acc ? '<div style="flex-grow:1"><p class="etiquette" style="color:var(--vert-texte)">' + echapper(p.titreListe || "Accessoires inclus") + '</p><ul class="accessoires">' + acc + "</ul></div>" : '<div style="flex-grow:1"></div>') +
           garantie +
           '<div class="prix">' + ancien + (p.prix ? '<p class="prix__actuel">' + echapper(p.prix) + " <small>FCFA</small></p>" : '<p class="prix__actuel prix__demande">Prix sur demande</p>') + "</div>" +
           '<div class="boutons">' +

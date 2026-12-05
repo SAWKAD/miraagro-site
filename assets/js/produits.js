@@ -15,6 +15,7 @@
   - moteur      : type de moteur (ex. "Diesel"), facultatif
   - description : 2 à 3 phrases de présentation, facultatif
   - capacites   : [] si inconnues (le bloc « Capacité » est alors masqué)
+  - titreListe  : titre de la liste « accessoires » (par défaut « Accessoires inclus »)
 */
 window.MIRA_PRODUITS = [
   {
@@ -198,6 +199,23 @@ window.MIRA_PRODUITS = [
     capacites: [["Débit", "600 L/min (36 m³/h)"], ["Entrée / sortie", "50 mm (2 pouces)"], ["Hauteur de refoulement", "32 m"], ["Profondeur d'aspiration", "8 m"]],
     accessoires: ["2 raccords de tuyau", "Crépine d'aspiration", "Collier de serrage", "Kit de montage"],
     prix: "75 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Kit 100 m",
+    nom: "Kit asperseur 100 m",
+    sousTitre: "Tout le nécessaire pour arroser de grandes surfaces",
+    description: "Un kit d'irrigation complet, prêt à installer : la motopompe Yomi Top 80 mm aspire l'eau et le canon d'arrosage la projette sur un cercle de 100 m de diamètre. Idéal pour irriguer rapidement de grandes parcelles en saison sèche, sans installation compliquée.",
+    moteur: "Essence",
+    image: "",
+    cadrage: "cover",
+    capacites: [["Diamètre d'arrosage", "100 m"], ["Débit de la pompe", "60 m³/h"]],
+    titreListe: "Contenu du kit",
+    accessoires: ["Canon d'irrigation", "Motopompe Yomi Top 80 mm", "Tuyau 80 mm × 50 m", "Aspiration 5 m + crépine"],
+    prix: "260 000",
     ancienPrix: "",
     promo: "",
     aLaUne: false
