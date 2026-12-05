@@ -98,7 +98,7 @@ window.MIRA_PRODUITS = [
     sousTitre: "Labour, semis et transport avec une seule machine",
     description: "Un motoculteur diesel puissant, livré avec sa charrette, sa fraise rotative, sa charrue à disque et son semoir. Il prépare le sol, sème et transporte vos récoltes avec une seule machine. Idéal pour gagner du temps à chaque saison.",
     moteur: "Diesel",
-    image: "",
+    image: "assets/images/motoculteur-agbon-15hp.jpg",
     cadrage: "contain",
     capacites: [],
     accessoires: ["Charrette", "Fraise rotative", "Charrue à disque", "Semoir"],
