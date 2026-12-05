@@ -169,6 +169,22 @@ window.MIRA_PRODUITS = [
     ancienPrix: "",
     promo: "",
     aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 80 mm",
+    nom: "Motopompe Yomi Top 80 mm",
+    sousTitre: "Grand débit pour les grandes surfaces",
+    description: "Une motopompe essence à grand débit qui pompe jusqu'à 1 000 litres d'eau par minute, soit 60 000 litres par heure. Elle aspire jusqu'à 8 m de profondeur et envoie l'eau jusqu'à 28 m de hauteur. Idéale pour irriguer de grandes parcelles et remplir rapidement les bassins.",
+    moteur: "Essence",
+    image: "",
+    cadrage: "cover",
+    capacites: [["Débit", "1 000 L/min (60 m³/h)"], ["Entrée / sortie", "80 mm (3 pouces)"], ["Hauteur de refoulement", "28 m"], ["Profondeur d'aspiration", "8 m"]],
+    accessoires: [],
+    prix: "",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
   }
 ];
 
