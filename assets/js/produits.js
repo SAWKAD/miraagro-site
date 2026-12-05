@@ -214,7 +214,7 @@ window.MIRA_PRODUITS = [
     cadrage: "cover",
     capacites: [["Diamètre d'arrosage", "100 m"], ["Débit de la pompe", "60 m³/h"]],
     titreListe: "Contenu du kit",
-    accessoires: ["Canon d'irrigation", "Motopompe Yomi Top 80 mm", "Tuyau 80 mm × 50 m", "Aspiration 5 m + crépine"],
+    accessoires: ["Canon d'irrigation", "Motopompe Yomi Top 80 mm", "Tuyau 80 mm × 50 m", "Tuyau d'aspiration 50 m + crépine"],
     prix: "260 000",
     ancienPrix: "",
     promo: "",
