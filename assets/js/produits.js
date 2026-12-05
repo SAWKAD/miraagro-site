@@ -5,7 +5,7 @@
   ou ajouter un produit. Chaque produit est un bloc { ... }.
 
   - categorie   : "Motoculteurs", "Moulins", "Décortiqueuses" ou "Irrigation"
-  - prix        : prix actuel, en texte (ex. "650 000")
+  - prix        : prix actuel, en texte (ex. "650 000") ; "" affiche « Prix sur demande »
   - ancienPrix  : prix barré si promo, sinon ""
   - promo       : texte du badge (ex. "-15 %"), sinon ""
   - aLaUne      : true pour l'afficher dans « Nos motoculteurs en promo » sur l'accueil
@@ -134,6 +134,22 @@ window.MIRA_PRODUITS = [
     capacites: [],
     accessoires: ["Charrue à soc", "Râteau", "Roues en fer (roues cages)", "Charrette", "Semoir"],
     prix: "2 200 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 80 mm",
+    nom: "Motopompe Agbon 80 mm",
+    sousTitre: "Pompage puissant pour l'irrigation et la saison sèche",
+    description: "Une motopompe robuste qui pompe jusqu'à 42 000 litres d'eau par heure depuis un puits, un forage, une rivière ou un barrage. Elle aspire jusqu'à 7 m de profondeur et envoie l'eau jusqu'à 25 m de hauteur. Idéale pour irriguer vos champs et produire en saison sèche.",
+    moteur: "AP170, 4,2 kW (environ 5,7 ch)",
+    image: "assets/images/motopompe-agbon-80mm.jpg",
+    cadrage: "cover",
+    capacites: [["Débit", "42 m³/h (42 000 L/h)"], ["Entrée / sortie", "80 mm (3 pouces)"], ["Hauteur de refoulement", "25 m"], ["Profondeur d'aspiration", "7 m"], ["Poids", "25 kg"]],
+    accessoires: ["2 raccords de tuyau", "Crépine d'aspiration", "Colliers de serrage", "Pieds anti-vibrations"],
+    prix: "",
     ancienPrix: "",
     promo: "",
     aLaUne: false

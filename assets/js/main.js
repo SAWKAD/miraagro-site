@@ -37,7 +37,8 @@
     var acc = p.accessoires.map(function (a) { return "<li>" + COCHE + echapper(a) + "</li>"; }).join("");
     var ancien = p.ancienPrix ? '<p class="prix__ancien">Prix promo, au lieu de <s>' + echapper(p.ancienPrix) + " FCFA</s></p>" : "";
     var garantie = p.categorie === "Motoculteurs" ? '<p class="garantie">' + BOUCLIER + "Garantie 1 an</p>" : "";
-    var msg = "Bonjour MIRA AGRO, je suis intéressé(e) par le " + p.nom + " (" + p.prix + " FCFA).";
+    var article = /^(motopompe|moulin|décortiqueuse|pompe)/i.test(p.nom) ? "la " : "le ";
+    var msg = "Bonjour MIRA AGRO, je suis intéressé(e) par " + article + p.nom + (p.prix ? " (" + p.prix + " FCFA)." : ". Quel est le prix ?");
     var photo = p.image
       ? '<img src="' + p.image + '" alt="' + echapper(p.nom) + '" loading="lazy" style="object-fit:' + (p.cadrage || "contain") + '">'
       : '<div class="fiche__sans-photo" role="img" aria-label="Photo à venir : ' + echapper(p.nom) + '">' + APPAREIL + "<span>Photo à venir</span></div>";
@@ -48,14 +49,14 @@
       '<article class="fiche">' +
         '<div class="fiche__photo">' +
           photo +
-          '<span class="fiche__puissance">' + echapper(p.puissance || "") + "</span>" + promo +
+          (p.puissance ? '<span class="fiche__puissance">' + echapper(p.puissance) + "</span>" : "") + promo +
         "</div>" +
         '<div class="fiche__corps">' +
           '<div><h2 class="fiche__nom">' + echapper(p.nom) + '</h2><p class="fiche__sous">' + echapper(p.sousTitre || "") + "</p></div>" +
           desc + moteur + capsBloc +
           '<div style="flex-grow:1"><p class="etiquette" style="color:var(--vert-texte)">Accessoires inclus</p><ul class="accessoires">' + acc + "</ul></div>" +
           garantie +
-          '<div class="prix">' + ancien + '<p class="prix__actuel">' + echapper(p.prix) + " <small>FCFA</small></p></div>" +
+          '<div class="prix">' + ancien + (p.prix ? '<p class="prix__actuel">' + echapper(p.prix) + " <small>FCFA</small></p>" : '<p class="prix__actuel prix__demande">Prix sur demande</p>') + "</div>" +
           '<div class="boutons">' +
             '<a class="btn btn--whatsapp" href="' + lienWhatsApp(msg) + '" target="_blank" rel="noopener">Commander sur WhatsApp</a>' +
             '<a class="btn btn--contour" href="tel:+' + contact.whatsapp + '">Appeler</a>' +

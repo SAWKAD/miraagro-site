@@ -141,7 +141,7 @@
         (acc ? '<div><p class="etiquette">Accessoires inclus</p><ul class="accessoires">' + acc + "</ul></div>" : "") +
         '<div class="fiche__bas"><div>' +
           (p.ancienPrix ? '<p class="prix__ancien">Prix promo, au lieu de <s>' + e(p.ancienPrix) + " FCFA</s></p>" : "") +
-          '<p class="prix">' + e(p.prix) + " <small>FCFA</small></p></div>" +
+          (p.prix ? '<p class="prix">' + e(p.prix) + " <small>FCFA</small></p>" : '<p class="prix" style="font-size:14pt">Prix sur demande</p>') + "</div>" +
           '<p class="garantie">' + (p.categorie === "Motoculteurs" ? "Garantie 1 an" : "") + "<span>WhatsApp : 76 20 52 00</span></p>" +
         "</div>" +
       "</div>" +
