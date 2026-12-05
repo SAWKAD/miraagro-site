@@ -219,6 +219,23 @@ window.MIRA_PRODUITS = [
     ancienPrix: "",
     promo: "",
     aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Kit 50 m",
+    nom: "Kit asperseur 50 m",
+    sousTitre: "Un kit complet pour les parcelles moyennes",
+    description: "Un kit d'irrigation complet, prêt à installer : la motopompe Yomi Top 80 mm aspire l'eau et le canon d'arrosage la projette sur un cercle de 50 m de diamètre. Idéal pour arroser facilement vos parcelles moyennes et vos cultures maraîchères en saison sèche.",
+    moteur: "Essence",
+    image: "",
+    cadrage: "cover",
+    capacites: [["Diamètre d'arrosage", "50 m"], ["Débit de la pompe", "60 m³/h"]],
+    titreListe: "Contenu du kit",
+    accessoires: ["Canon d'irrigation", "Motopompe Yomi Top 80 mm", "Tuyau 80 mm × 50 m", "Tuyau d'aspiration 5 m"],
+    prix: "175 000",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
   }
 ];
 
