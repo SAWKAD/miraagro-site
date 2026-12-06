@@ -131,7 +131,7 @@ window.MIRA_PRODUITS = [
     sousTitre: "Équipé de roues cages pour les sols humides",
     description: "Un motoculteur diesel robuste, équipé de roues en fer (roues cages) qui avancent bien dans les sols humides et les rizières. Livré avec charrue à soc, râteau, charrette et semoir : il laboure, prépare le sol, sème et transporte. Parfait pour la riziculture et les bas-fonds.",
     moteur: "Diesel",
-    image: "",
+    image: "assets/images/motoculteur-thailandais-14hp.jpg",
     cadrage: "contain",
     capacites: [],
     accessoires: ["Charrue à soc", "Râteau", "Roues en fer (roues cages)", "Charrette", "Semoir"],
