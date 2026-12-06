@@ -38,7 +38,7 @@
     var ancien = p.ancienPrix ? '<p class="prix__ancien">Prix promo, au lieu de <s>' + echapper(p.ancienPrix) + " FCFA</s></p>" : "";
     var garantie = p.categorie === "Motoculteurs" ? '<p class="garantie">' + BOUCLIER + "Garantie 1 an</p>" : "";
     var article = /^(motopompe|moulin|décortiqueuse|pompe)/i.test(p.nom) ? "la " : "le ";
-    var msg = "Bonjour MIRA AGRO, je suis intéressé(e) par " + article + p.nom + (p.prix ? " (" + p.prix + " FCFA)." : ". Quel est le prix ?");
+    var msg = "Bonjour MIRA AGRO, je suis intéressé(e) par " + article + p.nom + (p.prix ? " (" + p.prix + " FCFA" + (p.unite ? " " + p.unite : "") + ")." : ". Quel est le prix ?");
     var photo = p.image
       ? '<img src="' + p.image + '" alt="' + echapper(p.nom) + '" loading="lazy" style="object-fit:' + (p.cadrage || "contain") + '">'
       : '<div class="fiche__sans-photo" role="img" aria-label="Photo à venir : ' + echapper(p.nom) + '">' + APPAREIL + "<span>Photo à venir</span></div>";
@@ -56,7 +56,7 @@
           desc + moteur + capsBloc +
           (acc ? '<div style="flex-grow:1"><p class="etiquette" style="color:var(--vert-texte)">' + echapper(p.titreListe || "Accessoires inclus") + '</p><ul class="accessoires">' + acc + "</ul></div>" : '<div style="flex-grow:1"></div>') +
           garantie +
-          '<div class="prix">' + ancien + (p.prix ? '<p class="prix__actuel">' + echapper(p.prix) + " <small>FCFA</small></p>" : '<p class="prix__actuel prix__demande">Prix sur demande</p>') + "</div>" +
+          '<div class="prix">' + ancien + (p.prix ? '<p class="prix__actuel">' + echapper(p.prix) + " <small>FCFA" + (p.unite ? " " + echapper(p.unite) : "") + "</small></p>" : '<p class="prix__actuel prix__demande">Prix sur demande</p>') + "</div>" +
           '<div class="boutons">' +
             '<a class="btn btn--whatsapp" href="' + lienWhatsApp(msg) + '" target="_blank" rel="noopener">Commander sur WhatsApp</a>' +
             '<a class="btn btn--contour" href="tel:+' + contact.whatsapp + '">Appeler</a>' +
@@ -80,7 +80,7 @@
           '<p class="fiche__sous" style="flex-grow:1">' + p.accessoires.map(function (a, i) { return echapper(i ? a.charAt(0).toLowerCase() + a.slice(1) : a); }).join(", ") + ". " + echapper(p.capacites[0][0]) + " : " + echapper(p.capacites[0][1]) + ".</p>" +
           '<div class="prix">' +
             (p.ancienPrix ? '<p class="prix__ancien">au lieu de <s>' + echapper(p.ancienPrix) + " FCFA</s></p>" : "") +
-            '<p class="prix__actuel" style="font-size:30px">' + echapper(p.prix) + " <small>FCFA</small></p>" +
+            '<p class="prix__actuel" style="font-size:30px">' + echapper(p.prix) + " <small>FCFA" + (p.unite ? " " + echapper(p.unite) : "") + "</small></p>" +
           "</div>" +
           '<a class="btn btn--vert" href="equipements.html">Voir la fiche</a>' +
         "</div>" +

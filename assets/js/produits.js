@@ -15,6 +15,7 @@
   - moteur      : type de moteur (ex. "Diesel"), facultatif
   - description : 2 à 3 phrases de présentation, facultatif
   - capacites   : [] si inconnues (le bloc « Capacité » est alors masqué)
+  - unite       : unité du prix, ex. "/ m" pour un prix au mètre (facultatif)
   - titreListe  : titre de la liste « accessoires » (par défaut « Accessoires inclus »)
 */
 window.MIRA_PRODUITS = [
@@ -330,6 +331,40 @@ window.MIRA_PRODUITS = [
     capacites: [["Diamètre", "50 mm"], ["Longueur", "50 m"], ["Motopompe compatible", "Motopompes 50 mm"]],
     accessoires: [],
     prix: "17 500",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 50 mm",
+    nom: "Tuyau d'aspiration 50 mm",
+    sousTitre: "Vendu au mètre, coupé à la longueur voulue",
+    description: "Un tuyau d'aspiration renforcé de 50 mm de diamètre, qui ne s'écrase pas quand la motopompe aspire. Il relie le puits, le forage ou la retenue d'eau à l'entrée de la motopompe. Vendu au mètre : prenez exactement la longueur dont vous avez besoin.",
+    moteur: "",
+    image: "",
+    cadrage: "contain",
+    capacites: [["Diamètre", "50 mm"], ["Vente", "Au mètre"], ["Motopompe compatible", "Motopompes 50 mm"]],
+    accessoires: [],
+    prix: "3 500",
+    unite: "/ m",
+    ancienPrix: "",
+    promo: "",
+    aLaUne: false
+  },
+  {
+    categorie: "Irrigation",
+    puissance: "Ø 80 mm",
+    nom: "Tuyau d'aspiration 80 mm",
+    sousTitre: "Vendu au mètre, coupé à la longueur voulue",
+    description: "Un tuyau d'aspiration renforcé de 80 mm de diamètre, qui ne s'écrase pas quand la motopompe aspire. Il relie le puits, le forage ou la retenue d'eau à l'entrée de la motopompe. Vendu au mètre : prenez exactement la longueur dont vous avez besoin.",
+    moteur: "",
+    image: "",
+    cadrage: "contain",
+    capacites: [["Diamètre", "80 mm"], ["Vente", "Au mètre"], ["Motopompe compatible", "Motopompes 80 mm"]],
+    accessoires: [],
+    prix: "6 000",
+    unite: "/ m",
     ancienPrix: "",
     promo: "",
     aLaUne: false
