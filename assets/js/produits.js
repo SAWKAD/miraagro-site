@@ -294,7 +294,7 @@ window.MIRA_PRODUITS = [
     sousTitre: "Arrosage sur un cercle de 40 m de diamètre",
     description: "Un canon d'irrigation compact qui arrose un cercle de 40 m de diamètre, parfait pour les jardins et les petites parcelles. Branché sur une motopompe de 50 mm. Vendu seul : idéal si vous avez déjà votre motopompe et vos tuyaux.",
     moteur: "",
-    image: "",
+    image: "assets/images/canon-irrigation-40m.jpg",
     cadrage: "contain",
     capacites: [["Diamètre d'arrosage", "40 m"], ["Motopompe conseillée", "Yomi Top 50 mm"]],
     accessoires: [],
