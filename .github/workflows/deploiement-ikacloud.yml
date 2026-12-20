@@ -40,6 +40,9 @@ jobs:
           npx playwright install --with-deps chromium
           node outils/generer-catalogue.cjs catalogue-mira-agro.pdf
 
+      - name: Générer le flux du catalogue Meta / WhatsApp (miraagro.bf/catalogue-meta.csv)
+        run: node outils/generer-flux-meta.cjs catalogue-meta.csv
+
       - name: Publier le catalogue PDF (téléchargé via miraagro.bf/catalogue-mira-agro.pdf)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -96,6 +99,8 @@ jobs:
 
           # Fichiers du site à envoyer (tout sauf la configuration GitHub, le README et le kit YouTube)
           mapfile -t FILES < <(git ls-files | grep -v -E '^(\.github/|youtube/|outils/|README\.md$|CNAME$|\.gitignore$)')
+          # Flux du catalogue Meta, relu chaque jour par Meta (Facebook, Instagram, WhatsApp)
+          FILES+=("catalogue-meta.csv")
           mapfile -t DIRS < <(printf '%s\n' "${FILES[@]}" | xargs -n1 dirname | sort -u)
 
           # Créer les dossiers manquants (une erreur « existe déjà » est ignorée)

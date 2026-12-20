@@ -17,6 +17,7 @@ Site statique (HTML, CSS, JavaScript), sans base de données : il peut être hé
 | `assets/images/` | Logo et photos |
 | `catalogue.html` | Catalogue papier (A4), construit à partir de `produits.js` |
 | `outils/generer-catalogue.cjs` | Transforme `catalogue.html` en `catalogue-mira-agro.pdf` (lancé automatiquement à chaque mise en ligne) |
+| `outils/generer-flux-meta.cjs` | Transforme `produits.js` en `catalogue-meta.csv` (flux du catalogue Meta / WhatsApp Business, mis en ligne automatiquement) |
 | `youtube/` | Kit de la chaîne YouTube (bannière, logo, miniatures, guide) |
 
 ## Modifier un prix ou ajouter un produit
@@ -28,6 +29,18 @@ Pour un moulin, une décortiqueuse ou un système d'irrigation, mettre
 automatiquement dans le bon filtre, et l'encadré « Bientôt disponible » disparaît.
 
 `aLaUne: true` affiche le produit dans « Nos motoculteurs en promo » sur l'accueil.
+
+## Catalogue Meta / WhatsApp Business
+
+À chaque mise en ligne, `outils/generer-flux-meta.cjs` crée https://miraagro.bf/catalogue-meta.csv
+à partir de `produits.js`. Le « Catalogue MIRA AGRO » du Gestionnaire des ventes Meta relit
+ce fichier chaque jour : un produit ajouté, modifié ou retiré du site l'est aussi sur
+Facebook, Instagram et WhatsApp Business.
+
+- `ref` est l'identifiant du produit chez Meta : ne pas le changer une fois choisi.
+- Un produit sans photo ou sans prix n'est pas envoyé à Meta.
+- Pour forcer la mise à jour sans attendre : Gestionnaire des ventes > Sources de données >
+  le flux > « Mettre à jour maintenant ».
 
 ## Formulaire de contact
 

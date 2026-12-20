@@ -4,6 +4,11 @@
   C'est le seul fichier à modifier pour changer un prix, une promo
   ou ajouter un produit. Chaque produit est un bloc { ... }.
 
+  - ref         : code unique du produit (ex. "MOTO-75"), utilisé par le catalogue
+                  Meta / WhatsApp. Ne plus le changer une fois choisi. Pour un
+                  nouveau produit, inventer un code ; s'il manque, il est créé
+                  automatiquement à partir du nom.
+  - marque      : marque affichée sur Meta (facultatif, par défaut « MIRA AGRO »)
   - categorie   : "Motoculteurs", "Moulins", "Décortiqueuses" ou "Irrigation"
   - prix        : prix actuel, en texte (ex. "650 000") ; "" affiche « Prix sur demande »
   - ancienPrix  : prix barré si promo, sinon ""
@@ -22,6 +27,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Motoculteurs",
     puissance: "7,5 HP",
+    ref: "MOTO-75",
     nom: "Motoculteur 7,5 HP",
     sousTitre: "L'essentiel pour préparer le sol",
     image: "assets/images/motoculteur-7-5hp.jpg",
@@ -36,6 +42,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Motoculteurs",
     puissance: "7,5 HP",
+    ref: "MOTO-75-SEM",
     nom: "Motoculteur 7,5 HP + semoir",
     sousTitre: "Labour et semis avec la même machine",
     image: "assets/images/motoculteur-7-5hp-semoir.jpg",
@@ -50,6 +57,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Motoculteurs",
     puissance: "9 HP",
+    ref: "MOTO-9D",
     nom: "Motoculteur 9 HP diesel",
     moteur: "Diesel",
     sousTitre: "Moteur diesel, deux fois plus de surface",
@@ -65,6 +73,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Motoculteurs",
     puissance: "9 HP",
+    ref: "MOTO-9D-SAR",
     nom: "Motoculteur 9 HP diesel + sarcleur",
     moteur: "Diesel",
     sousTitre: "Moteur diesel, équipé pour l'entretien des cultures",
@@ -80,6 +89,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Motoculteurs",
     puissance: "9 HP",
+    ref: "KIT-9HP",
     nom: "Kit complet motoculteur 9 HP",
     moteur: "Diesel",
     sousTitre: "Tout le travail du champ, plus le transport",
@@ -95,6 +105,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Motoculteurs",
     puissance: "15 HP",
+    ref: "MOTO-AGB15",
     nom: "Motoculteur Agbon 15 HP Diesel",
     sousTitre: "Labour, semis et transport avec une seule machine",
     description: "Un motoculteur diesel puissant, livré avec sa charrette, sa fraise rotative, sa charrue à disque et son semoir. Il prépare le sol, sème et transporte vos récoltes avec une seule machine. Idéal pour gagner du temps à chaque saison.",
@@ -111,6 +122,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Motoculteurs",
     puissance: "18 HP",
+    ref: "MOTO-BON18",
     nom: "Motoculteur Bonland 18 HP Diesel",
     sousTitre: "Le plus puissant de notre gamme",
     description: "Avec 18 HP en diesel, c'est le motoculteur le plus puissant de notre gamme, pour les travaux du sol les plus durs. Ses deux charrues, à disque et à soc, sa fraise rotative et son semoir s'adaptent à différents types de sols. Un choix solide pour les grandes surfaces et les groupements.",
@@ -127,6 +139,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Motoculteurs",
     puissance: "14 HP",
+    ref: "MOTO-THA14",
     nom: "Motoculteur Thaïlandais 14 HP Diesel",
     sousTitre: "Équipé de roues cages pour les sols humides",
     description: "Un motoculteur diesel robuste, équipé de roues en fer (roues cages) qui avancent bien dans les sols humides et les rizières. Livré avec charrue à soc, charrue à disque, râteau, charrette et semoir : il laboure, prépare le sol, sème et transporte. Parfait pour la riziculture et les bas-fonds.",
@@ -143,6 +156,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 80 mm",
+    ref: "POMPE-AGB80",
     nom: "Motopompe Agbon 80 mm",
     sousTitre: "Pompage puissant pour l'irrigation et la saison sèche",
     description: "Une motopompe robuste qui pompe jusqu'à 42 000 litres d'eau par heure depuis un puits, un forage, une rivière ou un barrage. Elle aspire jusqu'à 7 m de profondeur et envoie l'eau jusqu'à 25 m de hauteur. Idéale pour irriguer vos champs et produire en saison sèche.",
@@ -159,6 +173,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 50 mm",
+    ref: "POMPE-AGB50",
     nom: "Motopompe Agbon 50 mm",
     sousTitre: "Compacte, idéale pour les jardins et les petites parcelles",
     description: "Une motopompe compacte et légère qui pompe jusqu'à 24 000 litres d'eau par heure depuis un puits, un forage ou une retenue d'eau. Elle aspire jusqu'à 7 m de profondeur et envoie l'eau jusqu'à 30 m de hauteur. Parfaite pour le maraîchage et l'arrosage en saison sèche.",
@@ -175,6 +190,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 80 mm",
+    ref: "POMPE-YT80",
     nom: "Motopompe Yomi Top 80 mm",
     sousTitre: "Grand débit pour les grandes surfaces",
     description: "Une motopompe essence à grand débit qui pompe jusqu'à 1 000 litres d'eau par minute, soit 60 000 litres par heure. Elle aspire jusqu'à 8 m de profondeur et envoie l'eau jusqu'à 28 m de hauteur. Idéale pour irriguer de grandes parcelles et remplir rapidement les bassins.",
@@ -191,6 +207,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 50 mm",
+    ref: "POMPE-YT50",
     nom: "Motopompe Yomi Top 50 mm",
     sousTitre: "Légère et économique, avec une forte pression",
     description: "Une motopompe essence légère qui pompe jusqu'à 600 litres d'eau par minute, soit 36 000 litres par heure. Elle aspire jusqu'à 8 m de profondeur et envoie l'eau jusqu'à 32 m de hauteur. Idéale pour le maraîchage, l'arrosage et les petites parcelles.",
@@ -207,6 +224,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Kit 100 m",
+    ref: "KIT-ASP100",
     nom: "Kit asperseur 100 m",
     sousTitre: "Tout le nécessaire pour arroser de grandes surfaces",
     description: "Un kit d'irrigation complet, prêt à installer : la motopompe Yomi Top 80 mm aspire l'eau et le canon d'arrosage la projette sur un cercle de 100 m de diamètre. Idéal pour irriguer rapidement de grandes parcelles en saison sèche, sans installation compliquée.",
@@ -224,6 +242,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Kit 50 m",
+    ref: "KIT-ASP50",
     nom: "Kit asperseur 50 m",
     sousTitre: "Un kit complet pour les parcelles moyennes",
     description: "Un kit d'irrigation complet, prêt à installer : la motopompe Yomi Top 80 mm aspire l'eau et le canon d'arrosage la projette sur un cercle de 50 m de diamètre. Idéal pour arroser facilement vos parcelles moyennes et vos cultures maraîchères en saison sèche.",
@@ -241,6 +260,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Kit 40 m",
+    ref: "KIT-ASP40",
     nom: "Kit asperseur 40 m",
     sousTitre: "Le kit d'arrosage pour le maraîchage et les petites parcelles",
     description: "Un kit d'irrigation complet et économique : la motopompe Yomi Top 50 mm aspire l'eau et le canon d'arrosage la projette sur un cercle de 40 m de diamètre. Idéal pour le maraîchage, les jardins et les petites parcelles en saison sèche.",
@@ -258,6 +278,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 100 m",
+    ref: "CANON-100",
     nom: "Canon d'irrigation 100 m",
     sousTitre: "Arrosage sur un cercle de 100 m de diamètre",
     description: "Un canon d'irrigation puissant qui arrose un cercle de 100 m de diamètre. Branché sur une motopompe de 80 mm, il couvre rapidement de grandes parcelles. Vendu seul : idéal si vous avez déjà votre motopompe et vos tuyaux.",
@@ -274,6 +295,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 50 m",
+    ref: "CANON-50",
     nom: "Canon d'irrigation 50 m",
     sousTitre: "Arrosage sur un cercle de 50 m de diamètre",
     description: "Un canon d'irrigation qui arrose un cercle de 50 m de diamètre, pour les parcelles moyennes et le maraîchage. Branché sur une motopompe de 80 mm. Vendu seul : idéal si vous avez déjà votre motopompe et vos tuyaux.",
@@ -290,6 +312,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 40 m",
+    ref: "CANON-40",
     nom: "Canon d'irrigation 40 m",
     sousTitre: "Arrosage sur un cercle de 40 m de diamètre",
     description: "Un canon d'irrigation compact qui arrose un cercle de 40 m de diamètre, parfait pour les jardins et les petites parcelles. Branché sur une motopompe de 50 mm. Vendu seul : idéal si vous avez déjà votre motopompe et vos tuyaux.",
@@ -306,6 +329,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 80 mm",
+    ref: "TUY-REF80",
     nom: "Tuyau flexible de refoulement 80 mm – 50 m",
     sousTitre: "Rouleau de 50 m pour amener l'eau de la motopompe au champ",
     description: "Un tuyau flexible de refoulement de 80 mm de diamètre, en rouleau de 50 m. Il se branche à la sortie de la motopompe pour amener l'eau jusqu'à vos cultures ou jusqu'au canon d'arrosage. Léger à dérouler et facile à ranger après usage.",
@@ -322,6 +346,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 50 mm",
+    ref: "TUY-REF50",
     nom: "Tuyau flexible de refoulement 50 mm – 50 m",
     sousTitre: "Rouleau de 50 m pour amener l'eau de la motopompe au champ",
     description: "Un tuyau flexible de refoulement de 50 mm de diamètre, en rouleau de 50 m. Il se branche à la sortie de la motopompe pour amener l'eau jusqu'à vos cultures ou jusqu'au canon d'arrosage. Léger à dérouler et facile à ranger après usage.",
@@ -338,6 +363,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 50 mm",
+    ref: "TUY-ASP50",
     nom: "Tuyau d'aspiration 50 mm",
     sousTitre: "Vendu au mètre, coupé à la longueur voulue",
     description: "Un tuyau d'aspiration renforcé de 50 mm de diamètre, qui ne s'écrase pas quand la motopompe aspire. Il relie le puits, le forage ou la retenue d'eau à l'entrée de la motopompe. Vendu au mètre : prenez exactement la longueur dont vous avez besoin.",
@@ -355,6 +381,7 @@ window.MIRA_PRODUITS = [
   {
     categorie: "Irrigation",
     puissance: "Ø 80 mm",
+    ref: "TUY-ASP80",
     nom: "Tuyau d'aspiration 80 mm",
     sousTitre: "Vendu au mètre, coupé à la longueur voulue",
     description: "Un tuyau d'aspiration renforcé de 80 mm de diamètre, qui ne s'écrase pas quand la motopompe aspire. Il relie le puits, le forage ou la retenue d'eau à l'entrée de la motopompe. Vendu au mètre : prenez exactement la longueur dont vous avez besoin.",
