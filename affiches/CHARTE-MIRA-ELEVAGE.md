@@ -1,6 +1,6 @@
 # Charte graphique des affiches MIRA ÉLEVAGE
 
-Relevée sur les 9 affiches de `references/` (décembre 2026).
+Relevée sur les 10 affiches de `references/` (décembre 2026).
 **Toute nouvelle affiche MIRA ÉLEVAGE suit cette charte.**
 
 ## 1. Esprit général
