@@ -55,7 +55,10 @@ Règles :
 
 ## 4. Éléments récurrents
 
-1. **Logo** rond, en haut à gauche, sur pastille blanche avec léger contour.
+1. **Logo** en haut à gauche, **toujours sur sa pastille ronde blanche** (le texte
+   MIRA ELEVAGE reste sur fond blanc, jamais sur la couleur de l'affiche), avec un
+   léger contour gris. Fichiers : `logo/logo-mira-elevage-pastille.png` (2064 px)
+   et `logo/logo-mira-elevage-pastille-800.png` ; original : `logo/logo-mira-elevage-original.jpg`.
 2. **Titre** en deux niveaux : surtitre indigo + mot-titre orange géant.
 3. **Étiquette inclinée** en haut à droite (≈ -15°) : thème en blanc sur vert
    (AVICULTURE) + langue sur indigo (Français et Mooré).
@@ -91,5 +94,5 @@ Règles :
 
 ## 7. Ce qu'il faut fournir pour une nouvelle affiche
 
-Le logo en PNG (fond transparent), les photos (salle, volailles, matériel, lots),
+Les photos (salle, volailles, matériel, lots),
 les dates, le lieu, les prix et les lieux d'inscription.
